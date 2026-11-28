@@ -1,4 +1,4 @@
-# XbdmEV
+# XbdmEV (Xbox_Debug_Monitor_Evaluation)
 
 XbdmEV is a Windows app for managing an Xbox 360 running the Xbox Debug Monitor (XBDM). Browse the console’s drives, download and verify files, capture screenshots, and inspect a running title. Each connection starts in read-only mode.
 
