@@ -1,0 +1,357 @@
+[
+  {
+    "name": "xbox_status",
+    "description": "Connect to the configured Xbox and report its XBDM greeting.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_system_info",
+    "description": "Read the platform and version fields reported by XBDM.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_list_drives",
+    "description": "List the storage volumes mounted on the Xbox.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_list_directory",
+    "description": "List up to 100 XBDM file records. Pass nextOffset to read the next page.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Xbox drive path, for example Hdd1:\\Content."
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "First record to return. Defaults to 0."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "xbox_drive_space",
+    "description": "Read the free and total space reported for a drive.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Drive root, for example Hdd1:\\."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "xbox_file_info",
+    "description": "Read size, timestamps and attributes reported for a file or directory.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Xbox drive path, using a drive name from xbox_list_drives."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "xbox_read_file",
+    "description": "Read bytes from an Xbox file as base64 or UTF-8. Use nextOffset to continue.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Xbox drive path, using a drive name from xbox_list_drives."
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295,
+        "description": "Byte offset. Defaults to zero."
+      },
+      "length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32768,
+        "description": "Maximum bytes to return. Defaults to 4096."
+      },
+      "encoding": {
+        "type": "string",
+        "enum": [
+          "base64",
+          "utf8"
+        ],
+        "description": "Use base64 (default) for exact bytes or utf8 for a text preview."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "xbox_console_name",
+    "description": "Read the Xbox debug name.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_console_type",
+    "description": "Read the console type reported by XBDM.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_monitor_version",
+    "description": "Read the debug monitor version.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_console_features",
+    "description": "Read the console feature flags reported by the monitor.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_console_time",
+    "description": "Read the current console clock in the native XBDM representation.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_title_address",
+    "description": "Read the alternate network address for the running title.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_network_addresses",
+    "description": "Read the network addresses reported by the console.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_socket_info",
+    "description": "Read the console socket status records reported by XBDM.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_running_title",
+    "description": "Read the currently running executable information.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_process_id",
+    "description": "Read the active title process ID.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_thread_ids",
+    "description": "List the thread IDs reported by the monitor.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_console_memory",
+    "description": "Read the console memory configuration.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_debug_memory_size",
+    "description": "Read the amount of memory reserved for debugging.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_dump_mode",
+    "description": "Read the configured crash reporting mode.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_dump_settings",
+    "description": "Read the current crash report settings.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_performance_counters",
+    "description": "List performance counters advertised by the monitor.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_monitor_help",
+    "description": "List the commands this XBDM build advertises. This only requests the monitor help listing.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_read_counter",
+    "description": "Read a performance counter using its name and numeric type from xbox_performance_counters.",
+    "fields": {
+      "name": {
+        "type": "string"
+      },
+      "type": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "name",
+      "type"
+    ]
+  },
+  {
+    "name": "xbox_executable_info",
+    "description": "Read executable metadata for a named Xbox file.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Xbox drive path, using a drive name from xbox_list_drives."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "xbox_thread_activity",
+    "description": "Read scheduling details for an ID from xbox_thread_ids.",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "id"
+    ]
+  },
+  {
+    "name": "xbox_module_sections",
+    "description": "List section names and sizes for a module from xbox_loaded_modules.",
+    "fields": {
+      "module": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "module"
+    ]
+  },
+  {
+    "name": "xbox_loaded_modules",
+    "description": "List the names of currently loaded Xbox modules.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_screenshot",
+    "description": "Capture the Xbox display as a PNG image. Use linear if the default tiled layout looks scrambled.",
+    "fields": {
+      "layout": {
+        "type": "string",
+        "enum": [
+          "tiled",
+          "linear"
+        ],
+        "description": "Framebuffer layout. Defaults to tiled."
+      }
+    },
+    "required": []
+  },
+  {
+    "name": "xbox_memory",
+    "description": "Read memory; unmapped bytes appear as ??.",
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      },
+      "length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 65536
+      }
+    },
+    "required": [
+      "address"
+    ]
+  },
+  {
+    "name": "xbox_memory_search",
+    "description": "Search up to 16 MiB for exact hex bytes; returns up to 1000 matches.",
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      },
+      "length": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 16777216
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Hexadecimal byte pairs."
+      }
+    },
+    "required": [
+      "address",
+      "length",
+      "pattern"
+    ]
+  },
+  {
+    "name": "xbox_memory_regions",
+    "description": "Read mapped memory regions and protection flags.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "xbox_thread_context",
+    "description": "Read a stopped thread’s control, integer and floating-point registers.",
+    "fields": {
+      "thread": {
+        "type": "string",
+        "description": "Thread ID in decimal or 0x-prefixed hexadecimal."
+      }
+    },
+    "required": [
+      "thread"
+    ]
+  },
+  {
+    "name": "xbox_thread_stop",
+    "description": "Read whether a thread is stopped and why.",
+    "fields": {
+      "thread": {
+        "type": "string",
+        "description": "Thread ID in decimal or 0x-prefixed hexadecimal."
+      }
+    },
+    "required": [
+      "thread"
+    ]
+  },
+  {
+    "name": "xbox_debugger_status",
+    "description": "Read current debugger attachment.",
+    "fields": {},
+    "required": []
+  }
+]

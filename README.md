@@ -2,7 +2,7 @@
 
 XbdmEV is a Windows app for managing an Xbox 360 running the Xbox Debug Monitor (XBDM). Browse the console’s drives, download and verify files, capture screenshots, and inspect a running title. Each connection starts in read-only mode.
 
-**[Download XbdmEV 1.0.0 for Windows (.msi)](https://github.com/builtbygbrl/XbdmEV/releases/download/v1.0.0/XbdmEV.msi)** · [Release notes](https://github.com/builtbygbrl/XbdmEV/releases/tag/v1.0.0)
+Build the standalone EXE from this source, or use a separately distributed Windows installer.
 
 ## Install and connect
 
@@ -46,3 +46,35 @@ The expected SHA-256 for **XbdmEV.msi v1.0.0** appears below.
 ```text
 d1cdcdba0aa7faabd67a9e3a39a0329767e990ae888a4374af4242efe548186c
 ```
+
+
+## Build from source
+
+On Windows with the .NET Framework 4.8 compiler available, run:
+
+```powershell
+.\build.cmd
+```
+
+The output is `XbdmEV.exe`. No Node installation is needed to build or run the app.
+For the automated loopback tests only, install Node.js 22.2 or newer and run:
+
+```powershell
+node --test .\debug.test.mjs .\downloads.test.mjs .\smoke.test.mjs
+node .\smoke.test.mjs --window
+```
+
+To package and verify the unsigned installer:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\package.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\verify-package.ps1
+```
+
+Saved console configuration is intentionally absent. The initial address is blank.
+This archive contains source and test fixtures, without build output, journals,
+console data, repository history, or personal release-account links. Example IPs
+in tests and UI hints are loopback, documentation, or generic private-network addresses.
+
+Module loading and unloading remain unimplemented. Active debugging still requires
+validation against physical console hardware; simulator tests do not establish it.

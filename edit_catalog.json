@@ -1,0 +1,607 @@
+[
+  {
+    "name": "save_text",
+    "label": "Create or edit text",
+    "description": "Open an existing UTF-8 file before editing it, or enter a new file path.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "text": {
+        "type": "multiline"
+      },
+      "revision": {
+        "type": "internal"
+      }
+    },
+    "required": [
+      "path",
+      "text"
+    ]
+  },
+  {
+    "name": "upload",
+    "label": "Upload or replace file",
+    "description": "Copy a PC file to the specified Xbox path.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "source": {
+        "type": "file",
+        "description": "File on this PC."
+      }
+    },
+    "required": [
+      "path",
+      "source"
+    ]
+  },
+  {
+    "name": "upload_files",
+    "label": "Upload multiple files",
+    "description": "Choose PC files and an existing Xbox folder. Matching filenames are replaced one at a time.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "sources": {
+        "type": "files"
+      }
+    },
+    "required": [
+      "path",
+      "sources"
+    ]
+  },
+  {
+    "name": "write_range",
+    "label": "Write a byte range",
+    "description": "Write the selected PC file into an existing Xbox file at the byte offset. An interrupted write may be partial.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "source": {
+        "type": "file",
+        "description": "File on this PC."
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "path",
+      "source",
+      "offset"
+    ]
+  },
+  {
+    "name": "mkdir",
+    "label": "Create folder",
+    "description": "Create one folder in an existing Xbox directory.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "rename",
+    "label": "Rename or move",
+    "description": "Enter the complete source and destination paths on the same drive.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "destination": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      }
+    },
+    "required": [
+      "path",
+      "destination"
+    ]
+  },
+  {
+    "name": "delete_file",
+    "label": "Delete file",
+    "description": "Permanently remove the named file.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "delete_folder",
+    "label": "Delete empty folder",
+    "description": "Remove the named empty folder.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "resize",
+    "label": "Resize file",
+    "description": "Truncate or extend the named file to an exact byte count.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "size": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "path",
+      "size"
+    ]
+  },
+  {
+    "name": "set_name",
+    "label": "Change console name",
+    "description": "Set the name shown by the Xbox debug monitor.",
+    "fields": {
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ]
+  },
+  {
+    "name": "set_clock",
+    "label": "Set console clock",
+    "description": "Leave time blank to use the PC clock, or enter an ISO timestamp with a timezone.",
+    "fields": {
+      "time": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  {
+    "name": "attributes",
+    "label": "Change file attributes",
+    "description": "Change selected flags or timestamps. Use ISO dates with a timezone. Blank fields keep their current values.",
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox file or folder path."
+      },
+      "readOnly": {
+        "type": "string",
+        "enum": [
+          "On",
+          "Off"
+        ]
+      },
+      "hidden": {
+        "type": "string",
+        "enum": [
+          "On",
+          "Off"
+        ]
+      },
+      "created": {
+        "type": "string"
+      },
+      "modified": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "color",
+    "label": "Change Neighborhood color",
+    "description": "Set the console appearance in Xbox 360 Neighborhood.",
+    "fields": {
+      "color": {
+        "type": "string",
+        "enum": [
+          "black",
+          "blue",
+          "bluegray",
+          "nosidecar",
+          "white"
+        ]
+      }
+    },
+    "required": [
+      "color"
+    ]
+  },
+  {
+    "name": "dump_mode",
+    "label": "Set crash-report mode",
+    "description": "Choose when the monitor collects crash reports.",
+    "fields": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "smart",
+          "enabled",
+          "disabled"
+        ]
+      }
+    },
+    "required": [
+      "mode"
+    ]
+  },
+  {
+    "name": "stop_on",
+    "label": "Enable stop event",
+    "description": "Change which event pauses the title under the debugger.",
+    "fields": {
+      "event": {
+        "type": "string",
+        "enum": [
+          "createthread",
+          "fce",
+          "debugstr",
+          "stacktrace",
+          "titleinit",
+          "titleexit",
+          "debugger",
+          "all"
+        ]
+      }
+    },
+    "required": [
+      "event"
+    ],
+    "advanced": true
+  },
+  {
+    "name": "no_stop_on",
+    "label": "Disable stop event",
+    "description": "Change which event pauses the title under the debugger.",
+    "fields": {
+      "event": {
+        "type": "string",
+        "enum": [
+          "createthread",
+          "fce",
+          "debugstr",
+          "stacktrace",
+          "titleinit",
+          "titleexit",
+          "debugger",
+          "all"
+        ]
+      }
+    },
+    "required": [
+      "event"
+    ],
+    "advanced": true
+  },
+  {
+    "name": "pause_title",
+    "label": "Pause title",
+    "description": "Pause title on the connected Xbox.",
+    "fields": {},
+    "required": [],
+    "advanced": true
+  },
+  {
+    "name": "continue_title",
+    "label": "Continue title",
+    "description": "Continue title on the connected Xbox.",
+    "fields": {},
+    "required": [],
+    "advanced": true
+  },
+  {
+    "name": "restart",
+    "label": "Restart console",
+    "description": "Restart console on the connected Xbox.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "cold_restart",
+    "label": "Cold restart console",
+    "description": "Cold restart console on the connected Xbox.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "shutdown",
+    "label": "Shut down console",
+    "description": "Shut down console on the connected Xbox.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "eject",
+    "label": "Eject disc tray",
+    "description": "Eject disc tray on the connected Xbox.",
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "suspend_thread",
+    "label": "Suspend thread",
+    "description": "Use a thread ID reported in Diagnostics.",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "advanced": true
+  },
+  {
+    "name": "resume_thread",
+    "label": "Resume thread",
+    "description": "Use a thread ID reported in Diagnostics.",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "advanced": true
+  },
+  {
+    "name": "halt_thread",
+    "label": "Halt thread",
+    "description": "Use a thread ID reported in Diagnostics.",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "advanced": true
+  },
+  {
+    "name": "continue_thread",
+    "label": "Continue thread",
+    "description": "Use a thread ID reported in Diagnostics.",
+    "fields": {
+      "id": {
+        "type": "integer",
+        "minimum": -2147483648,
+        "maximum": 4294967295
+      }
+    },
+    "required": [
+      "id"
+    ],
+    "advanced": true
+  },
+  {
+    "name": "write_memory",
+    "label": "Write memory",
+    "description": "Capture original bytes, write hexadecimal data, then verify. Undo is limited to this connection.",
+    "advanced": true,
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      },
+      "data": {
+        "type": "string",
+        "description": "Up to 4096 bytes as hexadecimal pairs."
+      }
+    },
+    "required": [
+      "address",
+      "data"
+    ]
+  },
+  {
+    "name": "undo_memory",
+    "label": "Undo last memory write",
+    "description": "Restore the before-image only if current bytes still match the last write.",
+    "advanced": true,
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "attach_debugger",
+    "label": "Attach debugger",
+    "description": "Attach without taking over another debugger.",
+    "advanced": true,
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "detach_debugger",
+    "label": "Detach debugger",
+    "description": "Detach explicitly. Does not remove breakpoints or resume the title.",
+    "advanced": true,
+    "fields": {},
+    "required": []
+  },
+  {
+    "name": "code_breakpoint",
+    "label": "Set code breakpoint",
+    "description": "Requires a 4-byte aligned address.",
+    "advanced": true,
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      }
+    },
+    "required": [
+      "address"
+    ]
+  },
+  {
+    "name": "clear_code_breakpoint",
+    "label": "Clear code breakpoint",
+    "description": "Remove the breakpoint at this address.",
+    "advanced": true,
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      }
+    },
+    "required": [
+      "address"
+    ]
+  },
+  {
+    "name": "data_breakpoint",
+    "label": "Set data breakpoint",
+    "description": "Range must fit within one 8-byte block. Monitor hardware limits apply.",
+    "advanced": true,
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "read",
+          "write",
+          "readwrite"
+        ]
+      },
+      "size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8
+      }
+    },
+    "required": [
+      "address",
+      "kind",
+      "size"
+    ]
+  },
+  {
+    "name": "clear_data_breakpoint",
+    "label": "Clear data breakpoint",
+    "description": "Remove the data breakpoint.",
+    "advanced": true,
+    "fields": {
+      "address": {
+        "type": "string",
+        "description": "32-bit decimal or 0x-prefixed hexadecimal address."
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "read",
+          "write",
+          "readwrite"
+        ]
+      },
+      "size": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8
+      }
+    },
+    "required": [
+      "address",
+      "kind",
+      "size"
+    ]
+  },
+  {
+    "name": "set_register",
+    "label": "Set thread register",
+    "description": "Read context first. Journal saves context before modification.",
+    "advanced": true,
+    "fields": {
+      "thread": {
+        "type": "string",
+        "description": "Thread ID in decimal or 0x-prefixed hexadecimal."
+      },
+      "register": {
+        "type": "string",
+        "description": "r0-r31, f0-f31, iar, lr, ctr, cr, xer, msr or fpscr"
+      },
+      "value": {
+        "type": "string",
+        "description": "0x for 32-bit or 0q for 64-bit hexadecimal value."
+      }
+    },
+    "required": [
+      "thread",
+      "register",
+      "value"
+    ]
+  },
+  {
+    "name": "launch_title",
+    "label": "Launch title",
+    "description": "Launch an Xbox executable. Invalidates memory undo. Execution cannot be undone.",
+    "advanced": true,
+    "fields": {
+      "path": {
+        "type": "string",
+        "description": "Full Xbox executable path."
+      }
+    },
+    "required": [
+      "path"
+    ]
+  },
+  {
+    "name": "step_thread",
+    "label": "Single-step thread",
+    "description": "Requires a stopped thread with an MSR context. Requests one instruction using the PowerPC single-step flag. Check the event log afterwards.",
+    "advanced": true,
+    "fields": {
+      "thread": {
+        "type": "string",
+        "description": "Thread ID in decimal or 0x-prefixed hexadecimal."
+      }
+    },
+    "required": [
+      "thread"
+    ]
+  }
+]

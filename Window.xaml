@@ -1,0 +1,226 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="XbdmEV" Width="800" Height="560" MinWidth="600" MinHeight="430"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="10,4"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="4,3"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+    <Style TargetType="TabItem"><Setter Property="Padding" Value="12,5"/></Style>
+    <Style x:Key="Output" TargetType="TextBox">
+      <Setter Property="IsReadOnly" Value="True"/>
+      <Setter Property="Padding" Value="6"/>
+      <Setter Property="FontFamily" Value="Consolas"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+    </Style>
+  </Window.Resources>
+
+  <DockPanel Margin="10">
+    <StatusBar DockPanel.Dock="Bottom" Margin="0,6,0,0">
+      <Button Name="CancelWork" Content="Cancel" IsEnabled="False"/>
+      <TextBlock Name="ConnectionState" Text="Offline"/>
+      <Separator/>
+      <TextBlock Name="Status" Text="Enter your Xbox address to connect." TextWrapping="Wrap"/>
+    </StatusBar>
+    <Grid Name="Body">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+        <Label Target="{Binding ElementName=HostInput}" Content="Xbox _IP"/>
+        <TextBox Name="HostInput" Width="142"/>
+        <Label Target="{Binding ElementName=PortInput}" Content="_Port" Margin="8,0,0,0"/>
+        <TextBox Name="PortInput" Width="60" Text="730"/>
+        <Button Name="Connect" Content="Connect" Margin="8,0,0,0"/>
+        <CheckBox Name="UnlockEdits" Content="Allow edits" VerticalAlignment="Center" Margin="12,0,0,0"/>
+      </StackPanel>
+      <TabControl Name="Tabs" Grid.Row="1" Padding="10">
+        <TabItem Name="Home" Header="Overview">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <TextBlock Text="Console name" Margin="0,4,18,8"/>
+              <TextBlock Name="ConsoleName" Grid.Column="1" Text="—" Margin="0,4,0,8" TextWrapping="Wrap"/>
+              <TextBlock Grid.Row="1" Text="Running title" Margin="0,4,18,8"/>
+              <TextBlock Name="TitleInfo" Grid.Row="1" Grid.Column="1" Text="—" Margin="0,4,0,8" TextWrapping="Wrap"/>
+              <TextBlock Grid.Row="2" Text="System information" Margin="0,4,18,8"/>
+              <TextBlock Name="SystemInfo" Grid.Row="2" Grid.Column="1" Text="—" Margin="0,4,0,8" TextWrapping="Wrap"/>
+              <Button Name="Refresh" Grid.Row="3" Content="Refresh" HorizontalAlignment="Left" Margin="0,6,0,0"/>
+            </Grid>
+          </ScrollViewer>
+        </TabItem>
+        <TabItem Name="Files" Header="Files">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="3*"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,6">
+              <Button Name="Drives" Content="Drives"/><Button Name="Up" Content="Up"/>
+              <Button Name="OpenPath" Content="Open folder" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+              <TextBox Name="PathInput" AutomationProperties.Name="Xbox folder path" ToolTip="Xbox folder path"/>
+            </DockPanel>
+            <DockPanel Grid.Row="1">
+            <TreeView Name="Folders" Width="140" Margin="0,0,5,0" AutomationProperties.Name="Xbox folders"/>
+            <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+              <Button Name="SearchFiles" Content="Find in folder" DockPanel.Dock="Right"/>
+              <TextBox Name="SearchTerm" AutomationProperties.Name="Part of a filename"/>
+            </DockPanel>
+            <ListView Name="Entries" AllowDrop="True" SelectionMode="Extended" AutomationProperties.Name="Folder contents">
+              <ListView.View><GridView><GridViewColumn Header="Name" Width="280" DisplayMemberBinding="{Binding Name}"/><GridViewColumn Header="Type" Width="90" DisplayMemberBinding="{Binding Kind}"/></GridView></ListView.View>
+            </ListView>
+            </DockPanel></DockPanel>
+            <DockPanel Grid.Row="2" Margin="0,6">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Name="FileDetails" Content="Details"/><Button Name="Preview" Content="Preview"/><Button Name="EditSelected" Content="Edit…"/>
+                <Button Name="Hex" Content="Hex"/><Button Name="QueueDownload" Content="Download…"/>
+                <Button Name="NextChunk" Content="Next chunk" Visibility="Collapsed"/>
+              </StackPanel>
+              <Button Name="MoreFiles" Content="Load more" Visibility="Collapsed"/>
+              <TextBlock Name="FileCount" VerticalAlignment="Center"/>
+            </DockPanel>
+            <TextBox Grid.Row="3" Name="FileOutput" Style="{StaticResource Output}" AutomationProperties.Name="File details and preview"/>
+          </Grid>
+        </TabItem>
+        <TabItem Name="Screen" Header="Screen capture">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+              <Button Name="Capture" Content="Capture screen"/>
+              <Button Name="SaveFrame" Content="Save PNG…" IsEnabled="False"/>
+              <Label Target="{Binding ElementName=Layout}" Content="_Layout"/>
+              <ComboBox Name="Layout" SelectedIndex="0" Width="90"><ComboBoxItem Content="Tiled"/><ComboBoxItem Content="Linear"/></ComboBox>
+            </StackPanel>
+            <Border BorderThickness="1" BorderBrush="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}">
+              <Grid><TextBlock Name="CaptureHint" Text="No screenshot yet" HorizontalAlignment="Center" VerticalAlignment="Center"/><Image Name="Frame" Stretch="Uniform"/></Grid>
+            </Border>
+          </DockPanel>
+        </TabItem>
+        <TabItem Name="Transfers" Header="Transfers">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+              <ProgressBar Name="TransferProgress" Height="12" Minimum="0" Maximum="100"/>
+              <TextBlock Name="TransferDetail" Margin="0,4" TextWrapping="Wrap"/>
+              <StackPanel Orientation="Horizontal">
+                <Button Name="RunQueue" Content="Start / resume"/><Button Name="RemoveJob" Content="Remove selected"/>
+              </StackPanel>
+            </StackPanel>
+            <ListBox Name="TransferJobs" AutomationProperties.Name="Download queue"/>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="Log"><ListBox Name="ActivityLog" AutomationProperties.Name="Session activity"/></TabItem>
+        <TabItem Header="Settings">
+          <StackPanel>
+            <Label Target="{Binding ElementName=Profiles}" Content="Saved consoles"/>
+            <ComboBox Name="Profiles"/>
+            <Label Target="{Binding ElementName=ProfileName}" Content="Console name"/>
+            <TextBox Name="ProfileName" MaxLength="64"/>
+            <WrapPanel Margin="0,8">
+              <Button Name="SaveProfile" Content="Save current address"/><Button Name="ForgetProfile" Content="Forget selected"/>
+              <Button Name="Discover" Content="Discover by name"/>
+            </WrapPanel>
+            <CheckBox Name="DarkTheme" Content="Dark theme" Margin="0,6"/>
+          </StackPanel>
+        </TabItem>
+        <TabItem Name="Edit" Header="Edit">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+              <Label Target="{Binding ElementName=EditOperation}" Content="_Action"/>
+              <ComboBox Name="EditOperation" DisplayMemberPath="Label"/>
+            </DockPanel>
+            <TextBlock Name="EditHelp" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,6"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Bottom" Margin="0,8,0,0">
+              <Button Name="OpenText" Content="Open existing text"/>
+              <Button Name="EditSupport" Content="Check support"/>
+              <Button Name="Apply" Content="Apply change…"/>
+            </StackPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="EditArguments"/></ScrollViewer>
+          </DockPanel>
+        </TabItem>
+        <TabItem Name="Diagnostics" Header="Diagnostics">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+              <DockPanel>
+                <Label Target="{Binding ElementName=Operation}" Content="_Inspection"/>
+                <Button Name="Run" Content="Run inspection" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+                <ComboBox Name="Operation" DisplayMemberPath="Label"/>
+              </DockPanel>
+              <TextBlock Name="OpHelp" Margin="0,6,0,0" TextWrapping="Wrap"/>
+              <WrapPanel Name="Arguments"/>
+            </StackPanel>
+            <TextBox Name="Result" Style="{StaticResource Output}" AutomationProperties.Name="Inspection result"/>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="Memory">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top">
+              <WrapPanel Margin="0,0,0,6">
+                <Label Content="Address" Target="{Binding ElementName=MemoryAddress}"/>
+                <TextBox Name="MemoryAddress" Width="112" Text="0x82000000"/>
+                <Label Content="Bytes" Target="{Binding ElementName=MemoryLength}"/>
+                <TextBox Name="MemoryLength" Width="64" Text="256"/>
+                <Button Name="ReadMemory" Content="Read"/><Button Name="WatchMemory" Content="Watch"/>
+                <Button Name="NextMemory" Content="Next page"/><Button Name="MemoryRegions" Content="Region map"/>
+              </WrapPanel>
+              <WrapPanel Margin="0,0,0,6">
+                <Label Content="Hex pattern" Target="{Binding ElementName=MemoryPattern}"/>
+                <TextBox Name="MemoryPattern" Width="150"/>
+                <Label Content="Search bytes" Target="{Binding ElementName=SearchLength}"/>
+                <TextBox Name="SearchLength" Width="80" Text="65536"/><Button Name="SearchMemory" Content="Search"/>
+              </WrapPanel>
+              <WrapPanel Margin="0,0,0,6">
+                <Label Content="Write hex" Target="{Binding ElementName=MemoryData}"/>
+                <TextBox Name="MemoryData" Width="220"/><Button Name="WriteMemory" Content="Write bytes"/>
+                <Button Name="UndoMemory" Content="Undo last write"/>
+              </WrapPanel>
+              <TextBlock Text="Decimal or 0x addresses. Writes require Allow edits and Advanced. Undo checks that memory has not changed." TextWrapping="Wrap" Margin="0,0,0,6"/>
+            </StackPanel>
+            <TextBox Name="MemoryOutput" Style="{StaticResource Output}" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"/>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="Debugger">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top">
+              <CheckBox Name="Advanced" Content="Advanced — unlock for this connection" Margin="0,0,0,8"/>
+              <WrapPanel Margin="0,0,0,8">
+                <Button Name="DebugState" Content="Status"/><Button Name="DebugAttach" Content="Attach"/>
+                <Button Name="DebugDetach" Content="Detach"/><Button Name="DebugPause" Content="Pause"/>
+                <Button Name="DebugContinue" Content="Continue"/><Button Name="DebugThreads" Content="Threads"/>
+                <Button Name="DebugEvents" Content="Start events"/>
+              </WrapPanel>
+              <WrapPanel Margin="0,0,0,8">
+                <Label Content="Thread" Target="{Binding ElementName=DebugThread}"/><TextBox Name="DebugThread" Width="110"/>
+                <Button Name="ReadContext" Content="Read context"/><Button Name="DebugStopped" Content="Stop reason"/>
+                <Button Name="DebugStep" Content="Step"/>
+                <Button Name="DebugEditForm" Content="Breakpoint / edit controls"/>
+              </WrapPanel>
+              <TextBlock Text="Breakpoint, register, thread and title controls are in Console edits. Read context while the thread is stopped. Monitor provides the event log. Detach explicitly when finished." TextWrapping="Wrap" Margin="0,0,0,8"/>
+            </StackPanel>
+            <TextBox Name="DebugOutput" Style="{StaticResource Output}"/>
+          </DockPanel>
+        </TabItem>
+        <TabItem Name="Monitor" Header="Monitor">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+              <Button Name="WatchThreads" Content="Watch threads"/>
+              <Button Name="WatchEvents" Content="Listen for events"/>
+              <Label Target="{Binding ElementName=CounterName}" Content="Counter"/>
+              <TextBox Name="CounterName" Width="118"/>
+              <Label Target="{Binding ElementName=CounterType}" Content="Type"/>
+              <TextBox Name="CounterType" Width="48" Text="0"/>
+              <Button Name="WatchCounter" Content="Graph"/>
+            </WrapPanel>
+            <TextBlock Name="GraphLabel" DockPanel.Dock="Top" Margin="0,0,0,4"/>
+            <Viewbox DockPanel.Dock="Top" Height="95" Stretch="Fill">
+              <Canvas Width="590" Height="90" ClipToBounds="True"><Polyline Name="Graph" Stroke="SteelBlue" StrokeThickness="2"/></Canvas>
+            </Viewbox>
+            <ListBox Name="MonitorRows" AutomationProperties.Name="Monitor readings"/>
+          </DockPanel>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>
